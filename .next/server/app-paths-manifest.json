@@ -1,0 +1,8 @@
+{
+  "/not-found": "app/not-found.js",
+  "/page": "app/page.js",
+  "/data-leak-ransomware/page": "app/data-leak-ransomware/page.js",
+  "/variety-of-functions/page": "app/variety-of-functions/page.js",
+  "/false-positives/page": "app/false-positives/page.js",
+  "/ai-model-security/page": "app/ai-model-security/page.js"
+}
