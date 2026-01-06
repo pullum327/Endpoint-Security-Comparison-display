@@ -443,6 +443,9 @@ function LineChart({
   );
 }
 
+// 禁用静态生成，因为使用了 useSearchParams
+export const dynamic = 'force-dynamic';
+
 function FalsePositivesPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
