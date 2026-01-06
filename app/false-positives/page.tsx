@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 
 type LangKey = "en" | "zh";
@@ -443,7 +443,7 @@ function LineChart({
   );
 }
 
-export default function FalsePositivesPage() {
+function FalsePositivesPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [lang, setLang] = useState<LangKey>("zh");
@@ -780,5 +780,17 @@ export default function FalsePositivesPage() {
   );
 }
 
-
+export default function FalsePositivesPage() {
+  return (
+    <Suspense fallback={
+      <div className="page-root">
+        <div className="container" style={{ padding: "40px", textAlign: "center", color: "#ffffff" }}>
+          <div>載入中...</div>
+        </div>
+      </div>
+    }>
+      <FalsePositivesPageContent />
+    </Suspense>
+  );
+}
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 
 type LangKey = "en" | "zh";
@@ -218,7 +218,7 @@ const langData: Record<LangKey, LangConfig> = {
   },
 };
 
-export default function DataLeakRansomwarePage() {
+function DataLeakRansomwarePageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [lang, setLang] = useState<LangKey>("zh");
@@ -603,5 +603,19 @@ export default function DataLeakRansomwarePage() {
 
       </div>
     </div>
+  );
+}
+
+export default function DataLeakRansomwarePage() {
+  return (
+    <Suspense fallback={
+      <div className="page-root">
+        <div className="container" style={{ padding: "40px", textAlign: "center", color: "#ffffff" }}>
+          <div>載入中...</div>
+        </div>
+      </div>
+    }>
+      <DataLeakRansomwarePageContent />
+    </Suspense>
   );
 }
